@@ -23,10 +23,10 @@ if (!process.versions.electron) {
   }
   // A Brotli round-trip is only a smoke test: it passes on runtimes that are still
   // exposed to CVE-2026-111497. Exposure is decided by the embedded Node version,
-  // which Node fixed in 22.23.4, 24.22.1 and 26.12.1 on 2026-10-21, and by the
-  // embedded V8 version for CVE-2026-143945 (JSON.parse() memory corruption, fixed
-  // in Node 26.15.1 and cherry-picked from V8 c00d450dc609 into Electron 43/44/45).
-  const patchedNode = { 22: [23, 4], 24: [22, 1], 26: [15, 1] };
+  // requiring the December 2026 Node security floors (22.24.0, 24.24.0 and 26.15.1),
+  // and by the embedded V8 version for CVE-2026-143945 (JSON.parse() memory corruption,
+  // fixed in Node 26.15.1 and cherry-picked from V8 c00d450dc609 into Electron 43/44/45).
+  const patchedNode = { 22: [24, 0], 24: [24, 0], 26: [15, 1] };
   const [major, minor, patch] = process.versions.node.split('-')[0].split('.').map(Number);
   const floor = patchedNode[major];
   const nodeHasOctoberFixes = Boolean(floor) && (minor > floor[0] || (minor === floor[0] && patch >= floor[1]));
